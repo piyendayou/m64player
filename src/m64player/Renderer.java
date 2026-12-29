@@ -80,7 +80,7 @@ public final class Renderer {
         }
     }
 
-    /** Envelope (data.c gDefaultEnvelope)。 */
+    /** Envelope (data.c gDefaultEnvelope) */
     private static final int[] DEFAULT_ENV = { 4, 32000, 1000, 32000, -1, 0 };
 
     /** Vibrato (effects.c get_vibrato_freq_scale) */
@@ -244,7 +244,7 @@ public final class Renderer {
             if (chans != null && (n.ch < 0 || n.ch >= 16 || !chans[n.ch])) continue;
             int start = (int) (n.t * RATE);
             if (start >= frames) continue;
-            boolean wave = n.inst >= 0x80 && n.inst <= 0x84;
+            boolean wave = n.inst >= 0x80 && n.inst < 0x80 + WaveTables.TABLES.length;
             boolean drum = n.inst == 0x7f;
             SampleBank.Wave w = null;
             if (drum) w = bank.drum(n.p);

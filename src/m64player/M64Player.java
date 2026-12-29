@@ -1,6 +1,5 @@
 package m64player;
 
-import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
@@ -8,11 +7,8 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
-import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
@@ -20,13 +16,10 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JToggleButton;
 import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
-import javax.swing.Timer;
 import javax.swing.UIManager;
-import javax.swing.filechooser.FileNameExtensionFilter;
 
 /** m64Player*/
 public class M64Player extends JFrame {
@@ -44,7 +37,6 @@ public class M64Player extends JFrame {
     private int bank = BANKS[0];
     private File seqFile;
     private SeqSim.Song song;
-    private byte[] seqBytes;            
     private Renderer.Result rendered; 
 
     private static final String CACHE_NAME = "n64_sound_data.bin";
@@ -69,11 +61,9 @@ public class M64Player extends JFrame {
         open.setMnemonic(KeyEvent.VK_O);
         open.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_O, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         open.addActionListener((ActionEvent e) -> chooseFile());
-        JMenuItem saveM64 = new JMenuItem("Save sequence as .m64... (converts a loaded .mus)");
-        saveM64.addActionListener((ActionEvent e) -> saveM64());
         JMenuItem exit = new JMenuItem("Exit(X)");
         exit.setMnemonic(KeyEvent.VK_X);
-        exit.addActionListener((ActionEvent e) -> dispose());
+        exit.addActionListener((ActionEvent e) -> dispatchEvent(new java.awt.event.WindowEvent(this, java.awt.event.WindowEvent.WINDOW_CLOSING)));
         JMenuItem openRom = new JMenuItem("Open sound data (ROM/bin)...(R)");
         openRom.setMnemonic(KeyEvent.VK_R);
         openRom.addActionListener((ActionEvent e) -> chooseRom());
@@ -87,13 +77,6 @@ public class M64Player extends JFrame {
         rebuildRecentMenu();
         file.add(open);
         file.add(recentMenu);
-        file.add(saveM64);
-        JMenuItem reloadSkin = new JMenuItem("Reload skin (texture/default.bmp)");
-        reloadSkin.addActionListener((ActionEvent e) -> {
-            Skin sk = Skin.load(baseDir);
-            reloadSkin(sk);
-        });
-        file.add(reloadSkin);
         file.addSeparator();
         file.add(openRom);
         file.add(saveRom);
@@ -126,7 +109,7 @@ public class M64Player extends JFrame {
                 selectBank(banks[i]);
             }
         });
-        viz.setSkin(Skin.load(baseDir)); // texture/default.bmp next to the jar (none: drawn by the program)
+        viz.setSkin(Skin.load(baseDir)); // texture/default.bmp next to the jar, else the built-in skin
         setContentPane(viz);
         viz.setScale(1);
         pack();
@@ -203,7 +186,7 @@ public class M64Player extends JFrame {
         if (dir != null && dir.isDirectory()) fd.setDirectory(dir.getPath());
         StringBuilder pat = new StringBuilder();
         for (String e : exts) pat.append(pat.length() > 0 ? ";" : "").append("*.").append(e);
-        fd.setFile(pat.toString()); // Windowsではこの指定が絞り込みになる
+        fd.setFile(pat.toString()); // on Windows this acts as the file filter
         fd.setFilenameFilter(new java.io.FilenameFilter() {
             public boolean accept(File d, String name) {
                 String n = name.toLowerCase();
@@ -215,24 +198,6 @@ public class M64Player extends JFrame {
         fd.setVisible(true);
         File[] r = fd.getFiles();
         return (r == null || r.length == 0) ? null : r;
-    }
-
-    private void saveM64() {
-        if (seqBytes == null || seqFile == null) { updateStatus("Load a .mus / .m64 first"); return; }
-        String n = seqFile.getName();
-        int dot = n.lastIndexOf('.');
-        java.awt.FileDialog fd = new java.awt.FileDialog(this, "Save as .m64", java.awt.FileDialog.SAVE);
-        fd.setDirectory(seqFile.getParent());
-        fd.setFile((dot > 0 ? n.substring(0, dot) : n) + ".m64");
-        fd.setVisible(true);
-        if (fd.getFile() == null) return;
-        File out = new File(fd.getDirectory(), fd.getFile());
-        try {
-            java.nio.file.Files.write(out.toPath(), seqBytes);
-            updateStatus("Saved " + out.getPath() + " (" + seqBytes.length + " bytes)");
-        } catch (Exception ex) {
-            updateStatus("Could not save: " + ex.getMessage());
-        }
     }
 
     private void chooseFile() {
@@ -276,17 +241,12 @@ public class M64Player extends JFrame {
         boolean has = false;
         for (int b : banks) if (b == bank) has = true;
         if (!has) bank = banks[0];
-        bankDialog = null; 
+        if (bankDialog != null) bankDialog.dispose();
+        bankDialog = null;
         bankCombo = null;
         refreshBank();
         viz.setRendered(null);
         updateStatus(r == null ? "Sound data closed (wav only)" : "Sound data: " + r.desc + " / " + r.banks + " banks");
-    }
-
-    private void reloadSkin(Skin sk) {
-        viz.setSkin(sk);
-        viz.setStatus(sk == null ? "NO SKIN" : sk.file != null ? "SKIN: " + sk.file.getPath() : "SKIN: built-in (texture/default.bmp not found)");
-        viz.repaint();
     }
 
     // ---- recently played files (File > Recent .m64), kept in m64Player_recent.txt next to the jar ----
@@ -366,7 +326,6 @@ public class M64Player extends JFrame {
         try {
             byte[] data = SeqLoader.load(f);
             SeqSim.Song s = SeqSim.run(data);
-            seqBytes = data;
             if (s.notes.isEmpty()) throw new IllegalStateException("No notes found");
             stopPlayback();
             seqFile = f;
