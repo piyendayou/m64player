@@ -138,7 +138,7 @@ final class Visualizer extends JPanel {
                     Visualizer.this.host.toggleMute(c);
                     return;
                 }
-                if (y >= 200 && y < 212) page = (page + 1) % PAGE_NAMES.length; // CHANNEL INFORMATION
+                if (y >= 200 && y < 348) page = (page + 1) % PAGE_NAMES.length; // anywhere in CHANNEL INFORMATION
             }
             public void mouseReleased(MouseEvent e) {
                 draggingVol = false;
@@ -452,7 +452,9 @@ final class Visualizer extends JPanel {
         txt(g, all != null ? all : "---", 136, 52, all != null ? LIT : DIM);
         int np = 0;
         for (int c = 0; c < NCH; c++) np += poly[c];
-        txt(g, "NOTES " + (song != null ? song.notes.size() : 0) + "  POLY " + np + "  " + Renderer.RATE + "HZ", 4, 62, DIM);
+        int px = 4 + txt(g, "NOTES " + (song != null ? song.notes.size() : 0) + "  POLY ", 4, 62, DIM);
+        px += txt(g, String.valueOf(np), px, 62, polyColor(np, DIM));
+        txt(g, "  " + Renderer.RATE + "HZ", px, 62, DIM);
         txt(g, sourceText, 4, 72, DIM);
 
         // --- spectrum analizer ---
@@ -688,9 +690,13 @@ final class Visualizer extends JPanel {
         fill(g, cx - 1, cy - 1, 2, 2, act ? LIT : ORANGE);
     }
 
+    /** Polyphony over 16: yellow, over 24: red. */
+    private static Color polyColor(int n, Color normal) {
+        return n > 24 ? MUTED : n > 16 ? LIT : normal;
+    }
+
     private static String pan(double v) {
-        int p = (int) Math.round(v * 64);
-        return p == 0 ? "C" : p < 0 ? "L" + (-p) : "R" + p;
+        return String.valueOf(Math.max(0, Math.min(128, (int) Math.round(v * 64 + 64)))); // 0 = L, 64 = C, 128 = R
     }
 
     private static String instName(int inst) {
@@ -719,7 +725,7 @@ final class Visualizer extends JPanel {
             txt(g, n == null ? "---" : noteName(n.p), x0 + cx[4], y, col);
             txt(g, n == null ? "---" : String.valueOf(Math.round(n.vel * 127)), x0 + cx[5], y, col);
             txt(g, String.format("%+d", (int) Math.round(ctlAt(ctlT[2][c], ctlV[2][c], t, 0))), x0 + cx[6], y, col);
-            txt(g, String.valueOf(poly[c]), x0 + cx[7], y, col);
+            txt(g, String.valueOf(poly[c]), x0 + cx[7], y, polyColor(poly[c], col));
             txt(g, chord[c] != null ? chord[c] : "---", x0 + cx[8], y, col);
         }
     }
