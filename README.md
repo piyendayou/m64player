@@ -1,11 +1,10 @@
 # m64Player
 This tool was made to help with general SM64 music hacking. For how to use SEQ64 and related tools, see:
-https://docs.google.com/document/d/19g7B-RCEde8AP1UEJV00R5rfstBqD5H0pZn_0jpxe7A/edit?tab=t.0#heading=h.d5iencvdilbt
-
+https://docs.google.com/document/d/19g7B-RCEde8AP1UEJV00R5rfstBqD5H0pZn_0jpxe7A/edit?tab=t.0#heading=h.d5iencvdilbt <br>
 **Features**: <br>
          Plays .m64 and .mus files (made with SEQ64 / armips)<br> 
-         Music emulation based on the decomp's seq_macros<br> 
-         A prebuilt jar is included in the m64player folder.<br>
+         Music emulation based on the decomp's seq_macros<br> (https://gitlab.com/scuttlebugraiser/soundplay/-/blob/master/seq_macros.asm)
+         
 
 ## How to Use
 1. Click **Open Sound data** and select a .bin file from the n64sounddatabin folder.<br>
