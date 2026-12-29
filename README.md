@@ -11,6 +11,10 @@ https://docs.google.com/document/d/19g7B-RCEde8AP1UEJV00R5rfstBqD5H0pZn_0jpxe7A/
 EXT12 is only for Luna Extended Bank 12.<br>
 <img width="1281" height="394" alt="Screenshot 2026-12-29 202352" src="https://github.com/user-attachments/assets/92642e85-6dce-411c-ad0c-85c656fff88f" /><br>
 2. Open an .m64 or .mus file. Click **BANK** to choose any bank.<br>
+
+Example,when you listen "slider",then you select BANK 0D.<br>
+<img width="1279" height="769" alt="スクリーンショット 2026-12-29 215558" src="https://github.com/user-attachments/assets/553f59e7-b883-404f-a177-293395f805e6" />
+
 Click the progress bar to jump to any point in the song.<br>
 3. Double-click a channel to mute or unmute it. Right-click a channel to mute every other channel (solo).<br>
 
