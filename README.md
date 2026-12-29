@@ -7,9 +7,18 @@ https://docs.google.com/document/d/19g7B-RCEde8AP1UEJV00R5rfstBqD5H0pZn_0jpxe7A/
          
 
 ## How to Use
-1. Click **Open Sound data** and select a .bin file from the n64sounddatabin folder.<br>
+1. Click file to  **Open Sound data** and select a .bin file from the n64sounddatabin folder.<br>
 EXT12 is only for Luna Extended Bank 12.<br>
 <img width="1281" height="394" alt="Screenshot 2026-12-29 202352" src="https://github.com/user-attachments/assets/92642e85-6dce-411c-ad0c-85c656fff88f" /><br>
 2. Open an .m64 or .mus file. Click **BANK** to choose any bank.<br>
 Click the progress bar to jump to any point in the song.<br>
 3. Double-click a channel to mute or unmute it. Right-click a channel to mute every other channel (solo).<br>
+
+### Information
+**POLY** stands for **polyphony** (the number of notes sounding at once). In vanilla SM64 it is recommended to keep it at 16 or less; 24 or more notes at once in particular can cause problems.
+
+**CHANNEL INFORMATION**<br>
+This section has three pages: **LEVEL**, **CHANNEL** and **EFFECT**.<br>
+<img width="589" height="101" alt="Screenshot 2026-12-29 212653" src="https://github.com/user-attachments/assets/dd539572-8b20-47d0-978b-4869a4ff6e9a" /><br>
+The **EFFECT** page corresponds to the following commands when you use armips:<br>
+<img width="576" height="303" alt="Screenshot 2026-12-29 212725" src="https://github.com/user-attachments/assets/604aa739-321c-4703-a42e-6128b5d81fb2" />
