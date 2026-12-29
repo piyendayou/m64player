@@ -16,6 +16,7 @@ Example,when you listen "slider",then you select BANK 0D.<br>
 <img width="1279" height="769" alt="スクリーンショット 2026-12-29 215558" src="https://github.com/user-attachments/assets/553f59e7-b883-404f-a177-293395f805e6" />
 
 Click the progress bar to jump to any point in the song.<br>
+
 3. Double-click a channel to mute or unmute it. Right-click a channel to mute every other channel (solo).<br>
 
 ### Information
